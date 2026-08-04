@@ -72,7 +72,21 @@ export const Login = () => {
           </div>
 
           {/* Form Box (Beige) */}
-          <div className="bg-[#f4efe5] rounded-3xl p-8 w-full font-sans shadow-2xl">
+          <div className="bg-[#f4efe5] rounded-3xl p-8 w-full shadow-2xl">
+            
+            {/* Tempat Logo Transparan Baru */}
+            <div className="flex justify-center mb-6">
+              <img 
+                src="/logo-transparent.png" 
+                alt="Logo Xpand-TB" 
+                className="w-48 md:w-56 h-auto drop-shadow-sm hover:scale-105 transition-transform duration-300"
+                onError={(e) => {
+                  // Fallback jika user belum menamai filenya dengan benar
+                  (e.target as HTMLImageElement).src = '/logo.jpg';
+                }}
+              />
+            </div>
+
             <form onSubmit={handleLogin} className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <label className="text-slate-800 text-sm font-bold">NIP Klinisi / NIK Pasien / Username Admin</label>
